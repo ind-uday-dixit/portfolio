@@ -1085,8 +1085,8 @@ ul, ol {
 }
 
 .edu-logo-mark {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
@@ -1096,6 +1096,14 @@ ul, ol {
   font-size: 0.85rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.edu-logo-has-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .edu-logo-lpu {
@@ -1103,10 +1111,27 @@ ul, ol {
   color: #FFFFFF;
 }
 
+.edu-logo-lpu.edu-logo-has-img {
+  background-color: #FFFFFF;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
 .edu-logo-aema {
   background-color: var(--bg-navy);
   color: #FFFFFF;
   font-size: 0.75rem;
+}
+
+.edu-logo-aema.edu-logo-has-img {
+  background-color: #06101D;
+  padding: 0;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.edu-logo-aema.edu-logo-has-img img {
+  object-fit: cover;
+  transform: scale(1.16);
 }
 
 .edu-logo-kv {
@@ -1300,6 +1325,37 @@ ul, ol {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: #94A3B8;
+}
+
+.sponsorship-milestone {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sponsorship-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #60A5FA;
+}
+
+.sponsorship-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.sponsorship-note {
+  font-size: 0.84rem;
+  color: #94A3B8;
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -1776,7 +1832,50 @@ ul, ol {
   line-height: 1.45;
 }
 
-/* Five Responsibilities Grid */
+.next-leg-badge-blue {
+  color: #60A5FA;
+  background-color: rgba(37, 99, 235, 0.16);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.regions-explored-bar {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background-color: rgba(15, 33, 59, 0.56);
+  border: 1px solid var(--border-navy);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.regions-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #94A3B8;
+}
+
+.regions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.regions-list li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #E2E8F0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* 14 Key Operational Responsibilities Matrix */
 .responsibilities-header {
   margin-bottom: 20px;
 }
@@ -1788,52 +1887,74 @@ ul, ol {
   color: #94A3B8;
 }
 
-.responsibilities-grid {
+.responsibilities-matrix {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
-.resp-card {
-  background-color: rgba(15, 33, 59, 0.56);
+.resp-group-card {
+  background-color: rgba(15, 33, 59, 0.62);
   border: 1px solid var(--border-navy);
   border-radius: var(--radius-md);
   padding: 24px;
-  transition: transform var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
+  transition: border-color var(--duration-fast) var(--ease-out),
               background-color var(--duration-fast) var(--ease-out);
 }
 
-.resp-card:hover {
-  transform: translateY(-2px);
+.resp-group-card:hover {
   border-color: rgba(20, 184, 166, 0.45);
-  background-color: rgba(15, 33, 59, 0.85);
+  background-color: rgba(15, 33, 59, 0.88);
 }
 
-.resp-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background-color: rgba(37, 99, 235, 0.18);
-  color: var(--accent-secondary);
-  display: inline-flex;
+.resp-group-head {
+  display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  padding-bottom: 14px;
   margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-navy);
 }
 
-.resp-title {
+.resp-group-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  padding: 4px 9px;
+  border-radius: 7px;
+  background-color: rgba(20, 184, 166, 0.12);
+}
+
+.resp-group-title {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 600;
   color: #FFFFFF;
-  margin-bottom: 6px;
 }
 
-.resp-desc {
-  font-size: 0.92rem;
-  line-height: 1.58;
-  color: #94A3B8;
+.resp-checklist {
+  display: grid;
+  gap: 11px;
+}
+
+.resp-checklist li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: #CBD5E1;
+}
+
+.resp-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
 }
 
 /* ==========================================================================
@@ -2159,6 +2280,10 @@ ul, ol {
   border: 1px solid var(--border-color);
 }
 
+.social-gmail {
+  color: #EA4335;
+}
+
 .social-linkedin {
   color: #0A66C2;
 }
@@ -2199,8 +2324,9 @@ ul, ol {
 .social-card-handle {
   margin-top: auto;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--accent-primary);
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -2384,7 +2510,7 @@ ul, ol {
     width: 72px;
   }
 
-  .responsibilities-grid {
+  .responsibilities-matrix {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2422,11 +2548,17 @@ ul, ol {
   }
 
   .contact-cards-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .footer-top {
     grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -2504,20 +2636,8 @@ ul, ol {
     gap: 48px;
   }
 
-  /* 6-column editorial bento layout for 5 responsibilities (2 top + 3 bottom) */
-  .responsibilities-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .responsibilities-grid .resp-card:nth-child(1),
-  .responsibilities-grid .resp-card:nth-child(2) {
-    grid-column: span 3;
-  }
-
-  .responsibilities-grid .resp-card:nth-child(3),
-  .responsibilities-grid .resp-card:nth-child(4),
-  .responsibilities-grid .resp-card:nth-child(5) {
-    grid-column: span 2;
+  .responsibilities-matrix {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .credentials-layout {
